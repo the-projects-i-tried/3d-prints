@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A shelf of finished 3D prints with design renders, dimensions, and downloadable STL files.">
+    <meta name="theme-color" content="#142322">
+    <title>3D Prints</title>
+    <link rel="stylesheet" href="shelf.css">
+    <script defer src="shelf.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#shelf">Skip to the shelf</a>
+    <header class="masthead wrapper">
+      <a class="wordmark" href="./" aria-label="3D Prints home">
+        <span class="wordmark-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        3D Prints
+      </a>
+      <a class="source-link" href="https://github.com/the-projects-i-tried/3d-prints">GitHub repository</a>
+    </header>
+
+    <main>
+      <section class="intro wrapper" aria-labelledby="site-title">
+        <div class="intro-copy">
+          <h1 id="site-title">3D Prints<span aria-hidden="true">.</span></h1>
+          <p>A shelf of designs that made it to a finished print, with renders and STL downloads.</p>
+        </div>
+        <div class="blueprint" aria-hidden="true">
+          <div class="blueprint-grid"></div>
+          <div class="blueprint-axis blueprint-axis-x"></div>
+          <div class="blueprint-axis blueprint-axis-y"></div>
+          <div class="blueprint-object">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </section>
+
+      <section id="shelf" class="shelf" aria-labelledby="shelf-title" tabindex="-1">
+        <div class="wrapper">
+          <div class="shelf-heading">
+            <h2 id="shelf-title">On the shelf</h2>
+            <p id="shelf-count" hidden></p>
+          </div>
+          <div id="shelf-status" class="shelf-note" role="status" hidden>
+            <div class="note-icon" aria-hidden="true"><span></span></div>
+            <div>
+              <p class="note-heading" id="note-heading"></p>
+              <p class="note-copy" id="note-copy"></p>
+            </div>
+          </div>
+          <div id="prints" class="print-grid"></div>
+          <noscript>
+            <p>Browse the <a href="https://github.com/the-projects-i-tried/3d-prints">GitHub repository</a> for STL files and renders.</p>
+          </noscript>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
