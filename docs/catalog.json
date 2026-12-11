@@ -1,3 +1,27 @@
 {
-  "prints": []
+  "prints": [
+    {
+      "id": "aiden-filter-dock-v01",
+      "title": "Aiden filter dock",
+      "description": "Countertop paper holder for the Fellow Aiden. A front well holds nested round batch filters, and a rear slot keeps folded #2 single-serve papers upright.",
+      "confirmedOn": "2026-12-11",
+      "render": {
+        "path": "prints/aiden-filter-dock-v01/aiden-filter-dock-v01.png",
+        "alt": "CAD render of a countertop paper dock with a round front well and an upright rear slot."
+      },
+      "files": [
+        {
+          "path": "prints/aiden-filter-dock-v01/aiden-filter-dock-v01.stl",
+          "label": "aiden-filter-dock-v01.stl",
+          "bytes": 183484,
+          "sha256": "6dcd842765cbd8dda94dbe5642dc0c245addb949f919520f96c753ad70adc201"
+        }
+      ],
+      "dimensionsMm": [
+        168.0,
+        206.0,
+        67.8
+      ]
+    }
+  ]
 }

@@ -7,7 +7,9 @@ A shelf of original designs that have been printed. Each entry includes a design
 ## On the shelf
 
 <!-- shelf:start -->
-The shelf is waiting for its first confirmed print.
+
+- [Aiden filter dock](https://the-projects-i-tried.github.io/3d-prints/#aiden-filter-dock-v01)
+
 <!-- shelf:end -->
 
 The [catalog](docs/catalog.json) lists the published entries and their files.
