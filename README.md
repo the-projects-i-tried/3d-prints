@@ -1,6 +1,6 @@
 # 3D Prints
 
-A shelf of original designs that have been printed. Each entry includes a design render, a short description, specifications, and the STL files for that revision.
+A shelf of original designs that have been printed and confirmed to work as intended. Use a design’s version selector to see its render, specifications, and STL downloads.
 
 **[Browse the print shelf](https://the-projects-i-tried.github.io/3d-prints/)**
 
@@ -8,7 +8,7 @@ A shelf of original designs that have been printed. Each entry includes a design
 
 <!-- shelf:start -->
 
-- [Aiden filter dock](https://the-projects-i-tried.github.io/3d-prints/#aiden-filter-dock-v01)
+- [Aiden filter dock](https://the-projects-i-tried.github.io/3d-prints/#aiden-filter-dock)
 
 <!-- shelf:end -->
 

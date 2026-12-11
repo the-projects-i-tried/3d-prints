@@ -3,6 +3,7 @@ const count = document.getElementById('shelf-count');
 const statusNote = document.getElementById('shelf-status');
 const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' });
 const numberFormat = new Intl.NumberFormat('en', { maximumFractionDigits: 1 });
+const versionOrder = new Intl.Collator('en', { numeric: true });
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -33,13 +34,43 @@ function sizeLabel(bytes) {
   return `${bytes} B`;
 }
 
+function designsFor(prints) {
+  const byDesign = new Map();
+  const releaseIds = new Set();
+  for (const print of prints) {
+    const { id, designId, version } = print;
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(designId) || !/^v[0-9]{2,}$/.test(version)
+        || id !== `${designId}-${version}` || releaseIds.has(id) || !print.files.length) {
+      throw new Error('Invalid print entry');
+    }
+    releaseIds.add(id);
+
+    const release = {
+      ...print,
+      renderUrl: assetUrl(id, print.render.path, ['png', 'jpg', 'jpeg', 'webp']),
+      files: print.files.map(file => ({ ...file, href: assetUrl(id, file.path, ['stl']) })),
+    };
+    const design = byDesign.get(designId) ?? { id: designId, releases: [], lastConfirmed: '' };
+    design.releases.push(release);
+    if (release.confirmedOn > design.lastConfirmed) design.lastConfirmed = release.confirmedOn;
+    byDesign.set(designId, design);
+  }
+
+  const designs = Array.from(byDesign.values());
+  for (const design of designs) {
+    design.releases.sort((left, right) => versionOrder.compare(right.version, left.version));
+  }
+  return designs.sort((left, right) => right.lastConfirmed.localeCompare(left.lastConfirmed)
+    || left.releases[0].title.localeCompare(right.releases[0].title));
+}
+
 function specsFor(print) {
   const specs = element('dl', 'print-specs');
   const dimensions = print.dimensionsMm;
   const date = element('time', '', dateFormat.format(new Date(print.confirmedOn)));
   date.dateTime = print.confirmedOn;
 
-  const rows = [['Print confirmed', date]];
+  const rows = [['Confirmed working', date]];
   if (dimensions) rows.push(['Dimensions', `${dimensions.join(' × ')} mm`]);
   if (print.material) rows.push(['Material', print.material]);
 
@@ -59,7 +90,7 @@ function downloadsFor(print) {
   for (const file of print.files) {
     const item = element('li');
     const link = element('a', 'download-link');
-    link.href = assetUrl(print.id, file.path, ['stl']);
+    link.href = file.href;
     link.download = '';
     link.append(
       element('span', 'download-name', `Download ${file.label}`),
@@ -71,27 +102,85 @@ function downloadsFor(print) {
   return downloads;
 }
 
-function cardFor(print) {
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(print.id) || !print.files.length) {
-    throw new Error('Invalid print entry');
-  }
-
+function cardFor(design, selectVersion) {
+  const [latest] = design.releases;
   const card = element('article', 'print-card');
-  card.id = print.id;
+  card.id = design.id;
   const image = element('img', 'print-render');
-  image.src = assetUrl(print.id, print.render.path, ['png', 'jpg', 'jpeg', 'webp']);
-  image.alt = print.render.alt;
   image.loading = 'lazy';
   image.decoding = 'async';
 
-  const copy = element('div', 'print-copy');
   const heading = element('h3');
-  const permalink = element('a', '', print.title);
-  permalink.href = `#${print.id}`;
+  const permalink = element('a', '', latest.title);
+  permalink.href = `#${design.id}`;
   heading.append(permalink);
-  copy.append(heading, element('p', 'print-description', print.description), specsFor(print), downloadsFor(print));
+
+  const control = element('label', 'version-control', 'Version');
+  const picker = element('select');
+  for (const release of design.releases) {
+    const option = element('option', '', release.version);
+    option.value = release.id;
+    picker.append(option);
+  }
+  picker.disabled = design.releases.length === 1;
+  picker.addEventListener('change', () => selectVersion(picker.value));
+  control.append(picker);
+
+  const header = element('div', 'print-header');
+  const details = element('div', 'print-release');
+  const copy = element('div', 'print-copy');
+  header.append(heading, control);
+  copy.append(header, details);
   card.append(image, copy);
-  return card;
+
+  let displayed;
+  function showRelease(release) {
+    if (release === displayed) return;
+    picker.value = release.id;
+    image.src = release.renderUrl;
+    image.alt = release.render.alt;
+    details.replaceChildren(
+      element('p', 'print-description', release.description),
+      specsFor(release),
+      downloadsFor(release),
+    );
+    displayed = release;
+  }
+  return { card, showRelease };
+}
+
+function showDesigns(designs) {
+  const links = new Map();
+
+  function selectVersion(releaseId) {
+    const hash = `#${releaseId}`;
+    if (location.hash === hash) return;
+    history.pushState(null, '', hash);
+    followFragment();
+  }
+
+  const cards = designs.map(design => {
+    const view = cardFor(design, selectVersion);
+    const [latest] = design.releases;
+    links.set(design.id, { view, release: latest });
+    for (const release of design.releases) links.set(release.id, { view, release });
+    return { view, latest };
+  });
+
+  function followFragment(scroll = false) {
+    const target = links.get(location.hash.slice(1));
+    for (const { view, latest } of cards) {
+      const active = view === target?.view;
+      view.showRelease(active ? target.release : latest);
+      view.card.classList.toggle('is-target', active);
+    }
+    if (scroll) target?.view.card.scrollIntoView();
+  }
+
+  shelf.replaceChildren(...cards.map(({ view }) => view.card));
+  followFragment();
+  requestAnimationFrame(() => followFragment(true));
+  window.addEventListener('hashchange', () => followFragment(true));
 }
 
 async function showShelf() {
@@ -101,16 +190,15 @@ async function showShelf() {
     if (!response.ok) throw new Error(`Catalog request failed (${response.status})`);
     const { prints } = await response.json();
     if (!prints.length) {
-      showNote('The shelf is empty', 'Renders and STL downloads will appear here as prints are confirmed.');
+      showNote('The shelf is empty', 'Renders and STL downloads will appear here as designs are printed and confirmed to work.');
       return;
     }
 
-    prints.sort((left, right) => right.confirmedOn.localeCompare(left.confirmedOn) || left.title.localeCompare(right.title));
-    shelf.replaceChildren(...prints.map(cardFor));
+    const designs = designsFor(prints);
+    showDesigns(designs);
     statusNote.hidden = true;
-    count.textContent = `${prints.length} ${prints.length === 1 ? 'print' : 'prints'}`;
+    count.textContent = `${designs.length} ${designs.length === 1 ? 'design' : 'designs'}`;
     count.hidden = false;
-    document.getElementById(location.hash.slice(1))?.scrollIntoView();
   } catch (error) {
     console.error(error);
     showNote('Prints are temporarily unavailable', 'Reload the page or browse the GitHub repository for the files.');
