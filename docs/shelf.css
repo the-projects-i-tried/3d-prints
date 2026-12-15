@@ -371,6 +371,18 @@ a { color: inherit; text-underline-offset: 0.19em; }
 .print-specs dt { margin-block-end: 0.14rem; color: var(--ink-muted); font-size: 0.88rem; }
 .print-specs dd { margin: 0; font-size: 0.95rem; font-weight: 650; }
 
+.print-sources {
+  margin: 0 0 1.15rem;
+  padding-block: 0.65rem;
+  border-block: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.print-sources summary { cursor: pointer; font-weight: 650; }
+.print-sources ul { display: grid; gap: 0.6rem; margin: 0.65rem 0 0.1rem; padding-inline-start: 1.15rem; }
+.print-source-credit { overflow-wrap: anywhere; }
+.print-source-edits { margin: 0.18rem 0 0; color: var(--ink-muted); }
+
 .downloads {
   display: grid;
   gap: 0.48rem;

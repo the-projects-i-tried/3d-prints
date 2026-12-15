@@ -84,6 +84,31 @@ function specsFor(print) {
   return specs;
 }
 
+function externalLink(label, href) {
+  const url = new URL(href);
+  if (url.protocol !== 'https:' || url.username || url.password) {
+    throw new Error('Invalid original model or license URL');
+  }
+  const link = element('a', '', label);
+  link.href = url.href;
+  return link;
+}
+
+function sourcesFor(sources) {
+  const details = element('details', 'print-sources');
+  const list = element('ul');
+  for (const source of sources) {
+    const item = element('li');
+    const credit = element('div', 'print-source-credit');
+    const license = source.licenseUrl ? externalLink(source.license, source.licenseUrl) : source.license;
+    credit.append(externalLink(source.credit, source.url), ' · ', license);
+    item.append(credit, element('p', 'print-source-edits', source.edits));
+    list.append(item);
+  }
+  details.append(element('summary', '', 'Original models and edits'), list);
+  return details;
+}
+
 function downloadsFor(print) {
   const downloads = element('ul', 'downloads');
   downloads.setAttribute('aria-label', 'Printable files');
@@ -142,8 +167,9 @@ function cardFor(design, selectVersion) {
     details.replaceChildren(
       element('p', 'print-description', release.description),
       specsFor(release),
-      downloadsFor(release),
     );
+    if (release.sources?.length) details.append(sourcesFor(release.sources));
+    details.append(downloadsFor(release));
     displayed = release;
   }
   return { card, showRelease };

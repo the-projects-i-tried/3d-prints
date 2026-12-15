@@ -1,6 +1,99 @@
 {
   "prints": [
     {
+      "id": "two-medieval-knights-v02",
+      "designId": "two-medieval-knights",
+      "version": "v02",
+      "title": "Two medieval knights",
+      "description": "Two 80 mm knights on one plate. Ilhadiel’s upright knight sits on a new beveled stone base. Both printed successfully. Robert’s sword could use a thicker blade in a future revision.",
+      "confirmedOn": "2026-12-15",
+      "render": {
+        "path": "prints/two-medieval-knights-v02/two-knight-display-plate-80mm-v02.png",
+        "alt": "Render of Ilhadiel’s upright knight on a beveled stone base beside Robert’s knight on a sculpted plinth."
+      },
+      "files": [
+        {
+          "path": "prints/two-medieval-knights-v02/two-knight-display-plate-80mm-v02.stl",
+          "label": "two-knight-display-plate-80mm-v02.stl",
+          "bytes": 40664684,
+          "sha256": "46ce8d654ea03aa3688c36452fae583ef1b811831c08a5eb0f2c064bff5c03af"
+        }
+      ],
+      "material": "PLA",
+      "dimensionsMm": [
+        170.64,
+        72.91,
+        80.0
+      ],
+      "sources": [
+        {
+          "credit": "Knight Miniature by Ilhadiel",
+          "url": "https://www.thingiverse.com/thing:3620500",
+          "license": "CC BY",
+          "edits": "Fused a low, beveled stone base to both boots and scaled the assembled figure and base to 80 mm."
+        },
+        {
+          "credit": "The Medieval Knight by Robert",
+          "url": "https://makerworld.com/en/models/2400359-the-medieval-knight",
+          "license": "CC BY-NC-SA",
+          "edits": "Removed eight microscopic internal voids and scaled the knight and its original stone plinth to 80 mm. This adaptation is shared noncommercially under the original ShareAlike terms.",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "four-display-figures-v01",
+      "designId": "four-display-figures",
+      "version": "v01",
+      "title": "Four display figures",
+      "description": "Three Napoleonic soldiers and one medieval knight, each 75 mm tall. The upright knight stands on its boots and was a little wobbly on display.",
+      "confirmedOn": "2026-12-15",
+      "render": {
+        "path": "prints/four-display-figures-v01/four-figure-display-plate-v01.png",
+        "alt": "Render of the British officer, French marcher, French infantryman, and Ilhadiel’s upright knight at the same scale."
+      },
+      "files": [
+        {
+          "path": "prints/four-display-figures-v01/four-figure-display-plate-v01.stl",
+          "label": "four-figure-display-plate-v01.stl",
+          "bytes": 26102384,
+          "sha256": "05171d99a686eb976f8ece063ac7194bfc3439a03599bc23a2d5c92d5c028a12"
+        }
+      ],
+      "material": "PLA",
+      "dimensionsMm": [
+        193.34,
+        126.04,
+        75.0
+      ],
+      "sources": [
+        {
+          "credit": "10mm Napoleonic British Officer by EJTomkinson",
+          "url": "https://www.thingiverse.com/thing:4926882",
+          "license": "CC BY-NC",
+          "edits": "Scaled to 75 mm, closed a small mesh opening, and removed four disconnected fragments. Retained the original round base."
+        },
+        {
+          "credit": "10mm Napoleonic French Infantry Marching by EJTomkinson",
+          "url": "https://www.thingiverse.com/thing:4899361",
+          "license": "CC BY-NC",
+          "edits": "Scaled to 75 mm, removed detached mesh fragments, and leveled the original base."
+        },
+        {
+          "credit": "10mm Wargaming Napoleonic French Infantryman by EJTomkinson",
+          "url": "https://www.thingiverse.com/thing:5406751",
+          "license": "CC BY",
+          "edits": "Scaled to 75 mm, removed detached mesh fragments, and leveled the original base."
+        },
+        {
+          "credit": "Knight Miniature by Ilhadiel",
+          "url": "https://www.thingiverse.com/thing:3620500",
+          "license": "CC BY",
+          "edits": "Scaled to 75 mm and placed upright on its original soles."
+        }
+      ]
+    },
+    {
       "id": "aiden-filter-dock-v01",
       "designId": "aiden-filter-dock",
       "version": "v01",

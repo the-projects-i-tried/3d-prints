@@ -8,6 +8,8 @@ A shelf of original designs that have been printed and confirmed to work as inte
 
 <!-- shelf:start -->
 
+- [Two medieval knights](https://the-projects-i-tried.github.io/3d-prints/#two-medieval-knights)
+- [Four display figures](https://the-projects-i-tried.github.io/3d-prints/#four-display-figures)
 - [Aiden filter dock](https://the-projects-i-tried.github.io/3d-prints/#aiden-filter-dock)
 
 <!-- shelf:end -->
