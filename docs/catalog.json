@@ -94,28 +94,29 @@
       ]
     },
     {
-      "id": "aiden-filter-dock-v01",
+      "id": "aiden-filter-dock-v10",
       "designId": "aiden-filter-dock",
-      "version": "v01",
+      "version": "v10",
       "title": "Aiden filter dock",
-      "description": "Countertop paper holder for the Fellow Aiden. A front well holds nested round batch filters, and a rear slot keeps folded #2 single-serve papers upright.",
-      "confirmedOn": "2026-12-11",
+      "description": "Countertop paper dock for the Fellow Aiden. A 26-scallop bowl holds nested 8–12 cup batch filters, and a tapered pocket keeps folded #2 papers upright. A slim raised arch joins the two holders. Print flat with the pockets up. The tested CORE One slice used PLA, a 0.4 mm nozzle, 0.20 mm layers, 15% infill, a 5 mm brim, and supports off.",
+      "confirmedOn": "2026-12-15",
       "render": {
-        "path": "prints/aiden-filter-dock-v01/aiden-filter-dock-v01.png",
-        "alt": "CAD render of a countertop paper dock with a round front well and an upright rear slot."
+        "path": "prints/aiden-filter-dock-v10/aiden-filter-dock-v10.png",
+        "alt": "Render of the Aiden dock with its scalloped round bowl, tapered rear pocket, and close-up views of the thin raised arch."
       },
       "files": [
         {
-          "path": "prints/aiden-filter-dock-v01/aiden-filter-dock-v01.stl",
-          "label": "aiden-filter-dock-v01.stl",
-          "bytes": 183484,
-          "sha256": "6dcd842765cbd8dda94dbe5642dc0c245addb949f919520f96c753ad70adc201"
+          "path": "prints/aiden-filter-dock-v10/aiden-filter-dock-v10.stl",
+          "label": "aiden-filter-dock-v10.stl",
+          "bytes": 648584,
+          "sha256": "0160372b11461a5616a9cd80ffe15021500d3b25727212bc1597e6161ca768e1"
         }
       ],
+      "material": "PLA",
       "dimensionsMm": [
-        168.0,
-        206.0,
-        67.8
+        156,
+        187.3,
+        68
       ]
     }
   ]
