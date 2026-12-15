@@ -5,7 +5,7 @@
       "designId": "two-medieval-knights",
       "version": "v02",
       "title": "Two medieval knights",
-      "description": "Two 80 mm knights on one plate. Ilhadiel’s upright knight sits on a new beveled stone base. Both printed successfully. Robert’s sword could use a thicker blade in a future revision.",
+      "description": "Two 80 mm knights on one plate. Ilhadiel’s upright knight sits on a new beveled stone base. Both printed successfully. Robert’s sword could use a thicker blade in a future revision. Use Snug supports everywhere so supports can start on the stone bases. The tested Prusa CORE One slice used PLA, a 0.4 mm nozzle, 0.12 mm layers, 15% infill, and a 5 mm brim.",
       "confirmedOn": "2026-12-15",
       "render": {
         "path": "prints/two-medieval-knights-v02/two-knight-display-plate-80mm-v02.png",
@@ -46,7 +46,7 @@
       "designId": "four-display-figures",
       "version": "v01",
       "title": "Four display figures",
-      "description": "Three Napoleonic soldiers and one medieval knight, each 75 mm tall. The upright knight stands on its boots and was a little wobbly on display.",
+      "description": "Three Napoleonic soldiers and one medieval knight, each 75 mm tall. The upright knight stands on its boots and was a little wobbly on display. Use Organic supports from the build plate only. The tested Prusa CORE One slice used PLA, a 0.4 mm nozzle, 0.12 mm layers, 15% infill, and a 5 mm brim.",
       "confirmedOn": "2026-12-15",
       "render": {
         "path": "prints/four-display-figures-v01/four-figure-display-plate-v01.png",
